@@ -28,14 +28,4 @@ Run `python -m http.server 8000` from this directory and open http://localhost:8
 2. The encounter controller locks input and calls `resolve` in the combat rules. It waits for the hit animation before advancing the story or restoring input.
 3. The frame loop draws the current battle, cutscene or castle sequence. The original route uses the Flash timeline for the finale. The long route uses the scripted reveal.
 
-[The entry page](index.html) loads deferred classic scripts in order. They share a browser scope so the game also works when opened directly from disk. Keep startup last. The generated [Flash data](assets/data) feeds the projector and sprite renderer. Preserve the bitmap order in [canvas.js](src/rendering/canvas.js) when replacing [images](assets/images).
-
-## Verify a change
-
-Run `node --test tests/game.test.js` with Node.js 20 or newer. No package installation is required. The tests check script parsing, bitmap paths and boss damage on both routes.
-
-In a browser, open and close Help, choose a route, clear a stage and walk to the marker. Check the half-health transition, ending and replay on each route.
-
-## Publish the portfolio copy
-
-The [portfolio](https://github.com/MarcusBullock22/engineering-portfolio/tree/main/public/games/jordans) serves a separate static copy. Copy `index.html`, `src/`, `styles/` and `assets/` together into `public/games/jordans/`. Verify the nested game URL before removing obsolete files from that copy.
+[The entry page](index.html) loads deferred classic scripts in order. They share a browser scope so the game also works when opened directly from disk. The final script starts the game. The generated [Flash data](assets/data) feeds the projector and sprite renderer. The bitmap order in [canvas.js](src/rendering/canvas.js) maps numeric sprite slots to [images](assets/images).
